@@ -1,0 +1,144 @@
+.App {
+  text-align: center;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.App-header {
+  background-color: #1e293b;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+  width: 90%;
+}
+
+h1 {
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.controls, .api-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #334155;
+  color: white;
+}
+
+button:hover {
+  filter: brightness(1.2);
+  transform: translateY(-1px);
+}
+
+button.primary {
+  background: #2563eb;
+}
+
+button.secondary {
+  background: #ca8a04;
+}
+
+.data-box {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #0f172a;
+  border-radius: 0.5rem;
+  text-align: left;
+  border: 1px solid #334155;
+}
+
+.error-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #7f1d1d;
+  color: #fecaca;
+  border-radius: 0.5rem;
+}
+
+pre {
+  color: #38bdf8;
+  white-space: pre-wrap;
+}
+
+.user-info {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.admin-badge {
+  background: #991b1b;
+  color: #fca5a5;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.admin-btn {
+  background: #991b1b !important;
+  border: 1px solid #ef4444 !important;
+}
+
+.admin-btn:hover {
+  background: #b91c1c !important;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.users-table th, .users-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #334155;
+}
+
+.users-table th {
+  background-color: #0f172a;
+  color: #38bdf8;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table tr:hover {
+  background-color: #334155;
+}
+
+.data-box {
+  overflow-x: auto; /* Handle table overflow on small screens */
+}

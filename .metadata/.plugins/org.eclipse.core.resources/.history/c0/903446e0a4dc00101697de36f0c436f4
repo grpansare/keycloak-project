@@ -1,0 +1,5 @@
+package com.key_cloak_login.security;
+
+public class SecurityConfig {
+
+}

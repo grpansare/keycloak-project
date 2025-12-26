@@ -1,0 +1,100 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: keycloak_mysql
+    environment:
+      MYSQL_DATABASE: keycloak
+      MYSQL_USER: keycloak
+      MYSQL_PASSWORD: keycloak
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.3
+    container_name: keycloak
+    ports:
+      - "8080:8080"
+    environment:
+      KC_DB: mysql
+      KC_DB_URL: jdbc:mysql://db:3306/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      KC_DB_POOL_INITIAL_SIZE: 10
+      KC_DB_POOL_MIN_SIZE: 10
+      KC_DB_POOL_MAX_SIZE: 30
+      KC_DB_POOL_ACQUISITION_TIMEOUT: 60
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_URL: "http://localhost:8080"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./themes:/opt/keycloak/themes 
+    command: start-dev
+
+  app-backend:
+    build: 
+      context: ./login-system
+    container_name: app-backend
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - keycloak
+
+  app-frontend:
+    build:
+      context: ./react-frontend
+    container_name: app-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - app-backend
+
+  analytics-frontend:
+    build:
+      context: ./analytics-frontend
+    container_name: analytics-frontend
+    ports:
+      - "5174:80"
+    depends_on:
+      - app-backend
+
+  excel-service:
+    build:
+      context: ./excel-service
+    container_name: excel-service
+    ports:
+      - "8082:8082"
+    environment:
+      - DB_HOST=db
+      - DB_USER=keycloak
+      - DB_PASSWORD=keycloak
+      - SPRING_PROFILES_ACTIVE=dev
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+volumes:
+  keycloak_data:
+  mysql_data:

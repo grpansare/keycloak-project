@@ -1,0 +1,32 @@
+/* Customizing the background to match your React dark theme */
+body {
+    background-color: #0f172a !important;
+    background-image: none !important;
+    color: #f8fafc;
+    font-family: 'Inter', sans-serif;
+    width: 100vw;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* Customizing the login box */
+.card-pf {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Customizing the Login Button */
+#kc-login {
+    background-color: #2563eb;
+    background-image: none;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+#kc-login:hover {
+    background-color: #1d4ed8;
+}
